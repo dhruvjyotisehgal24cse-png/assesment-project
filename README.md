@@ -1,73 +1,164 @@
-# CABO — Web Development Assessment
+# Intro to Backend Development
 
-CABO is a front-end web development project created as part of my college assessment. It is a demo platform that connects rooftop solar energy producers with organisations interested in carbon credits.
+This project is created as part of the **Introduction to Backend Development** tutorial and assignment.
 
-The project is developed using HTML, CSS, and basic JavaScript concepts covered during the Web Development course.
-
-## Features
-
-- Separate login and registration navigation for buyers.
-- Common login page for both buyers and sellers.
-- Buyer registration form with input validation.
-- JavaScript form submission and event handling.
-- Buyer registration details stored in browser `localStorage`.
-- Buyer data page to display registered buyer details in a table.
-- Buyer dashboard showing available carbon credits and purchase history.
-- Demo purchase functionality for carbon credits.
-- Buyer-specific transaction history using browser storage.
-- Seller dashboard displaying solar generation and carbon-related information.
-- JSON data fetching to display credit and solar information.
-- Weekly report and settlement pages.
-- Separate CSS files for individual pages.
-
-## Project Pages
-
-| File | Description |
-|---|---|
-| `index.html` | Common login page for buyers and sellers |
-| `buyer.html` | Buyer registration form |
-| `buyer-dashboard.html` | Buyer dashboard with available credits and transaction history |
-| `buyer-data.html` | Displays registered buyer details stored in the browser |
-| `seller-dashboard.html` | Seller dashboard showing solar generation information |
-| `weekly-report.html` | Displays weekly solar generation and audit information |
-| `settlement.html` | Shows the settlement process and commission details |
-
-## Data Files
-
-| File | Purpose |
-|---|---|
-| `credits-data.json` | Contains sample carbon credit project details, locations, available credits, and prices |
-| `solar-data.json` | Contains sample solar generation and carbon-related data for the seller dashboard |
-
-JavaScript `fetch()` is used to read data from these JSON files and display it on the respective pages.
+It demonstrates the implementation of a backend application using Node.js, Express.js, and MongoDB.
 
 ## Technologies Used
 
-- **HTML** — Page structure, forms, tables, and navigation.
-- **CSS** — Page layouts, styling, and visual design.
-- **JavaScript** — Form validation, event handling, DOM manipulation, and browser storage.
-- **JSON** — Separate storage of sample project and solar data.
-- **localStorage** — Storing buyer registration details, login information, and demo transaction history in the browser.
-- **GitHub Pages** — Hosting the static website.
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- dotenv
+- bcryptjs
+- Postman
 
-## Data Storage and Limitations
+## Features
 
-This project is currently a front-end demonstration.
+- Express server setup
+- MongoDB database connection
+- User registration API
+- Password hashing using bcryptjs
+- Input validation for user registration
+- Duplicate email protection
+- Password protection in API responses
+- Retrieve all users
+- Create, retrieve, update, and delete posts
+- Post owner validation
+- Post input validation
+- Centralized error handling in Post APIs
+- MongoDB models and schemas
+- Separate routes and controllers
+- REST API testing using Postman
 
-- Buyer registration details and demo transaction records are stored in the browser's `localStorage`.
-- JSON files are used to provide sample credit and solar data to the web pages.
-- Changes made during demo purchases are not permanently saved to the JSON files.
-- Data stored in `localStorage` is specific to the browser and website origin.
-- The seller login uses demo credentials and does not provide real authentication.
-- The project does not currently include an actual payment gateway or backend database.
-- Passwords are stored in browser storage for demonstration purposes only and should not be used for real user accounts.
+## Project Structure
 
-A backend using Node.js and Express, along with proper authentication and server-side data storage, can be added as a future improvement.
+```text
+intro-to-backend-development/
+│
+├── src/
+│   ├── config/
+│   │   └── database.js
+│   │
+│   ├── models/
+│   │   ├── user.model.js
+│   │   └── post.model.js
+│   │
+│   ├── controllers/
+│   │   ├── user.controller.js
+│   │   └── post.controller.js
+│   │
+│   ├── routes/
+│   │   ├── user.routes.js
+│   │   └── post.routes.js
+│   │
+│   ├── app.js
+│   └── index.js
+│
+├── index.js
+├── package.json
+├── package-lock.json
+├── .env.example
+├── .gitignore
+└── README.md
+```
 
-## Project Status
+## Installation and Setup
 
-This project is a work in progress and is being developed further as part of the Web Development Assessment.
+1. Clone the repository:
 
-## Author
+```bash
+git clone https://github.com/sharmaparth2502/intro-to-backend-development.git
+```
 
-**Parth Sharma**
+2. Navigate to the project folder:
+
+```bash
+cd intro-to-backend-development
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Create a `.env` file in the root directory using `.env.example` as a reference:
+
+```env
+PORT=8000
+MONGODB_URI=your_mongodb_connection_string
+```
+
+Replace the placeholder with your MongoDB connection URI. Keep actual credentials in `.env` and never upload them to GitHub.
+
+5. Start the server:
+
+```bash
+node src/index.js
+```
+
+The server runs on:
+
+```text
+http://localhost:8000
+```
+
+## API Endpoints
+
+### User APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/users/register` | Register a new user |
+| GET | `/api/users` | Retrieve all users |
+
+### Post APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/posts` | Create a new post |
+| GET | `/api/posts` | Retrieve all posts |
+| PUT | `/api/posts/:id` | Update a post |
+| DELETE | `/api/posts/:id` | Delete a post |
+
+## Security and Validation
+
+- User passwords are hashed using bcryptjs before being stored in MongoDB.
+- Passwords are excluded from user API responses.
+- User registration validates required fields, email format, and password length.
+- Duplicate email registration is prevented.
+- Post creation validates required fields and owner IDs.
+- Post updates allow changes only to title and content.
+- Database errors are handled with appropriate HTTP status codes.
+- Environment variables and sensitive configuration files are excluded from Git tracking.
+
+## Testing
+
+The APIs were tested using Postman.
+
+The following operations and validation cases were tested:
+
+- User registration
+- Retrieving users without exposing passwords
+- Invalid email validation
+- Password length validation
+- Duplicate email protection
+- Creating posts
+- Retrieving posts with populated owner details
+- Updating posts
+- Deleting posts
+- Invalid and non-existent owner ID validation
+- Invalid post ID validation
+- Missing request body handling
+
+## Database
+
+MongoDB is used to store user and post information.
+
+Mongoose is used for defining schemas, creating models, and interacting with the database.
+
+## Note
+
+This project is developed as part of a backend development tutorial and assignment. It demonstrates basic backend functionality along with input validation and security improvements. Authentication and authorization features are not implemented.
